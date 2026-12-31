@@ -89,18 +89,24 @@ function isNonContinuousAlpha(password: string): boolean {
     return true;
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>){
-    e.preventDefault();
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
 
-    if(containsCap(password) && containsNum(password) && containsSpecial(password) && isNonContinuousNum(password) && isNonContinuousAlpha(password) && checkLength(password)){
-      setIsSuccess(true);
-      setMessage("Login Successful!");
-    }
-    else{
-      setIsSuccess(false);
-      setMessage("Login UnSuccessful!");
-    }    
+  setMessage("");
+  setIsSuccess(false);
+
+  if (
+    checkLength(password) &&
+    containsCap(password) &&
+    containsNum(password) &&
+    containsSpecial(password) &&
+    isNonContinuousNum(password) &&
+    isNonContinuousAlpha(password)
+  ) {
+    setIsSuccess(true);
+    setMessage("Login Successful!");
   }
+}
   return(
     <div className="container">
       <div className="login-box">
